@@ -9,6 +9,14 @@ sequence of robot skill calls. The planner only sees the few skills that a retri
 skill library. Every plan is checked against a symbolic world model before it runs. Failures are fed back
 to the LLM in a repair loop, and the validated plan is played back on a UR5e in MuJoCo.
 
+**Key results** on 112 held-out tasks:
+
+- Plain BM25 top-5 retrieval gives a complete skill set for only **26%** of tasks. Expanding it with the skills'
+  own preconditions raises that to **66%**, adding less than one skill per prompt and no extra LLM call.
+- With Qwen2.5-7B, a correct 5-skill context matches whole-library success (0.70 vs 0.71) with a **4.4× smaller
+  prompt** and **twice the first-try success** (0.52 vs 0.25).
+- Retrieval completeness, not the planner, is what limits success with retrieved context.
+
 ![demo](docs/img/demo.gif)
 
 <sub>Retrieved context from BM25 + dependency expansion. In this clip the plan comes from the BFS oracle, so it renders without a GPU. `scripts/render_demo.py --llm ollama:qwen2.5:7b-instruct` renders the same clip with a real model. Full 3-task video: [docs/img/demo.mp4](docs/img/demo.mp4).</sub>
@@ -88,8 +96,6 @@ What this shows:
    next experiments.
 4. **A larger library barely hurts retrieval.** Going from 32 to 120 skills drops complete@5 by about 5 points
    with expansion, while the full-library prompt grows threefold.
-
-
 
 ### With a real LLM: Qwen2.5-7B-Instruct
 
