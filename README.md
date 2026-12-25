@@ -1,6 +1,6 @@
 # Language-Guided Robot Workcell
 
-[![ci](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml)
+[![ci](https://github.com/sree2334/language-guided-robot-workcell/actions/workflows/ci.yml/badge.svg)](https://github.com/sree2334/language-guided-robot-workcell/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
@@ -173,7 +173,7 @@ docs/walkthrough step-by-step explanation of the design
 
 * The world model is symbolic and the MuJoCo playback is kinematic. It shows what the plan does, not
   whether a grasp would hold. Contact-rich control lives in
-  [Real-Time UR5e Control for Moving-Line Tasks](https://github.com/sree2334/ur5e-policy-deploy).
+  [Real-Time UR5e Control for Moving-Line Tasks](https://github.com/sree2334/ur5e-moving-line-control).
 * Tasks come from templates. The held-out templates are disjoint from the dev ones, but they are still
   templated, so a set of hand-written instructions is the next evaluation.
 * Ground-truth relevant skills come from one shortest plan. Where several plans exist, a valid alternative

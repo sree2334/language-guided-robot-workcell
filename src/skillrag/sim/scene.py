@@ -2,7 +2,7 @@
 
 Playback is kinematic: joint angles come from IK and objects are mocap bodies
 that follow the gripper while grasped. It visualises the symbolic plan; it is not
-a contact-rich physics simulation (that is what ur5e-policy-deploy is for).
+a contact-rich physics simulation (that is what ur5e-moving-line-control is for).
 """
 
 from __future__ import annotations
