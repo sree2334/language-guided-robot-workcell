@@ -1,10 +1,13 @@
-# rag-robot-task-planner
+# Language-Guided Robot Workcell
 
 [![ci](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml/badge.svg)](https://github.com/sree2334/rag-robot-task-planner/actions/workflows/ci.yml)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![license](https://img.shields.io/badge/license-Apache--2.0-green)
 
-**Retrieval-augmented LLM task planning for a UR5e arm.** A natural-language instruction is turned into a
+**Tell a UR5e what to do in plain language, and it plans the steps.** Tasks include scanning and boxing parts,
+inspecting them for defects, sorting them into a bin and inserting pegs, all in simulation.
+
+Under the hood this is retrieval-augmented LLM task planning. A natural-language instruction is turned into a
 sequence of robot skill calls. The planner only sees the few skills that a retriever pulls from the robot's
 skill library. Every plan is checked against a symbolic world model before it runs. Failures are fed back
 to the LLM in a repair loop, and the validated plan is played back on a UR5e in MuJoCo.
@@ -170,7 +173,7 @@ docs/walkthrough step-by-step explanation of the design
 
 * The world model is symbolic and the MuJoCo playback is kinematic. It shows what the plan does, not
   whether a grasp would hold. Contact-rich control lives in
-  [ur5e-policy-deploy](https://github.com/sree2334/ur5e-policy-deploy).
+  [Real-Time UR5e Control for Moving-Line Tasks](https://github.com/sree2334/ur5e-policy-deploy).
 * Tasks come from templates. The held-out templates are disjoint from the dev ones, but they are still
   templated, so a set of hand-written instructions is the next evaluation.
 * Ground-truth relevant skills come from one shortest plan. Where several plans exist, a valid alternative
